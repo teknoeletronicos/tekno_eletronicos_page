@@ -1,0 +1,462 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Tekno Eletrônicos — Assistência Técnica de Celular | Terra Firme, Belém</title>
+<meta name="description" content="Tekno Eletrônicos: troca de tela, bateria, conector de carga e outros serviços de reparo de celular em Terra Firme, Belém-PA. Orçamento sem compromisso.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=IBM+Plex+Mono:wght@500;600&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --navy:#0E2A47;
+    --navy-2:#123457;
+    --blue:#2E7DD1;
+    --blue-light:#EAF2FC;
+    --paper:#FDFEFE;
+    --gray:#5B6B7B;
+    --line:#DCE4EC;
+    --ok:#1E8A5F;
+  }
+  *{margin:0;padding:0;box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  section[id]{scroll-margin-top:76px;}
+  body{
+    background:var(--paper);
+    color:var(--navy);
+    font-family:'Inter',sans-serif;
+    line-height:1.5;
+    -webkit-font-smoothing:antialiased;
+  }
+  h1,h2,h3{font-family:'Space Grotesk',sans-serif;letter-spacing:-0.01em;}
+  .mono{font-family:'IBM Plex Mono',monospace;}
+  a{color:inherit;text-decoration:none;}
+  img{max-width:100%;display:block;}
+  .wrap{max-width:1120px;margin:0 auto;padding:0 24px;}
+
+  /* focus visibility */
+  a:focus-visible, button:focus-visible{outline:3px solid var(--blue);outline-offset:2px;}
+
+  /* ---------- HEADER ---------- */
+  header{
+    position:sticky;top:0;z-index:50;
+    background:rgba(253,254,254,0.92);
+    backdrop-filter:blur(8px);
+    border-bottom:1px solid var(--line);
+  }
+  .nav{display:flex;align-items:center;justify-content:space-between;padding:16px 24px;}
+  .logo{display:flex;align-items:center;gap:10px;font-weight:700;font-size:1.15rem;color:var(--navy);}
+  .logo .dot{width:10px;height:10px;background:var(--blue);border-radius:2px;transform:rotate(45deg);}
+  .navlinks{display:flex;gap:28px;font-size:0.92rem;font-weight:500;color:var(--navy-2);}
+  .navlinks a:hover{color:var(--blue);}
+  .nav-cta{
+    background:var(--navy);color:#fff;padding:10px 18px;border-radius:8px;
+    font-size:0.88rem;font-weight:600;white-space:nowrap;
+  }
+  .nav-cta:hover{background:var(--blue);}
+  .burger{display:none;}
+
+  @media(max-width:820px){
+    .navlinks{display:none;}
+  }
+
+  /* ---------- HERO ---------- */
+  .hero{
+    position:relative;
+    padding:72px 24px 56px;
+    overflow:hidden;
+    background:
+      radial-gradient(1200px 400px at 85% -10%, var(--blue-light), transparent 60%);
+  }
+  .hero-inner{max-width:1120px;margin:0 auto;display:grid;grid-template-columns:1.15fr 0.85fr;gap:56px;align-items:center;}
+  @media(max-width:900px){.hero-inner{grid-template-columns:1fr;}}
+
+  .eyebrow{
+    display:inline-flex;align-items:center;gap:8px;
+    font-family:'IBM Plex Mono',monospace;font-size:0.78rem;font-weight:600;
+    color:var(--blue);background:var(--blue-light);
+    padding:6px 12px;border-radius:20px;margin-bottom:22px;
+    border:1px solid #cfe2f7;
+  }
+  .eyebrow .pulse{width:7px;height:7px;border-radius:50%;background:var(--ok);position:relative;}
+  .eyebrow .pulse::after{
+    content:'';position:absolute;inset:-4px;border-radius:50%;
+    border:2px solid var(--ok);opacity:0.5;animation:pulse 2s infinite;
+  }
+  @keyframes pulse{0%{transform:scale(0.6);opacity:0.7;}100%{transform:scale(1.8);opacity:0;}}
+
+  .hero h1{font-size:clamp(2.1rem,4.4vw,3.2rem);line-height:1.08;color:var(--navy);margin-bottom:20px;font-weight:700;}
+  .hero h1 span{color:var(--blue);}
+  .hero p{font-size:1.08rem;color:var(--gray);max-width:520px;margin-bottom:32px;}
+  .hero-actions{display:flex;gap:14px;flex-wrap:wrap;margin-bottom:36px;}
+  .btn{
+    display:inline-flex;align-items:center;gap:10px;
+    padding:14px 24px;border-radius:9px;font-weight:600;font-size:0.96rem;
+    transition:transform .15s ease, box-shadow .15s ease;
+  }
+  .btn-primary{background:var(--ok);color:#fff;box-shadow:0 8px 20px -8px rgba(30,138,95,0.55);}
+  .btn-primary:hover{transform:translateY(-2px);box-shadow:0 12px 24px -8px rgba(30,138,95,0.6);}
+  .btn-ghost{background:#fff;color:var(--navy);border:1.5px solid var(--line);}
+  .btn-ghost:hover{border-color:var(--blue);color:var(--blue);}
+
+  .hero-trust{display:flex;gap:26px;flex-wrap:wrap;font-size:0.85rem;color:var(--gray);}
+  .hero-trust div{display:flex;align-items:center;gap:8px;}
+  .hero-trust svg{flex-shrink:0;}
+
+  /* --- Signature element: the "ordem de serviço" ticket card --- */
+  .ticket{
+    position:relative;background:#fff;border-radius:16px;
+    box-shadow:0 24px 60px -20px rgba(14,42,71,0.25);
+    border:1px solid var(--line);
+    padding:26px 26px 22px;
+  }
+  .ticket::before, .ticket::after{
+    content:'';position:absolute;width:26px;height:26px;background:var(--paper);
+    border:1px solid var(--line);border-radius:50%;top:50%;transform:translateY(-50%);
+  }
+  .ticket::before{left:-13px;}
+  .ticket::after{right:-13px;}
+  .ticket-top{display:flex;justify-content:space-between;align-items:center;
+    padding-bottom:16px;margin-bottom:16px;border-bottom:1.5px dashed var(--line);}
+  .ticket-id{font-family:'IBM Plex Mono',monospace;font-size:0.78rem;color:var(--gray);}
+  .ticket-status{font-family:'IBM Plex Mono',monospace;font-size:0.72rem;font-weight:600;
+    color:var(--ok);background:#E9F7EF;padding:4px 10px;border-radius:20px;}
+  .ticket-row{display:flex;justify-content:space-between;align-items:center;padding:11px 0;font-size:0.92rem;}
+  .ticket-row + .ticket-row{border-top:1px solid #EEF2F6;}
+  .ticket-row .label{color:var(--gray);}
+  .ticket-row .value{font-weight:600;color:var(--navy);font-family:'IBM Plex Mono',monospace;font-size:0.86rem;}
+  .ticket-foot{margin-top:18px;padding-top:16px;border-top:1.5px dashed var(--line);
+    display:flex;justify-content:space-between;align-items:center;}
+  .ticket-foot .total-label{font-size:0.8rem;color:var(--gray);}
+  .ticket-foot .total-value{font-size:1.3rem;font-weight:700;font-family:'Space Grotesk',sans-serif;color:var(--navy);}
+
+  /* ---------- SERVICES ---------- */
+  section{padding:80px 24px;}
+  .section-head{max-width:640px;margin-bottom:48px;}
+  .section-tag{font-family:'IBM Plex Mono',monospace;font-size:0.78rem;color:var(--blue);font-weight:600;
+    text-transform:uppercase;letter-spacing:0.06em;margin-bottom:12px;display:block;}
+  .section-head h2{font-size:clamp(1.6rem,3vw,2.3rem);color:var(--navy);margin-bottom:14px;}
+  .section-head p{color:var(--gray);font-size:1.02rem;}
+
+  .services-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:20px;}
+  @media(max-width:920px){.services-grid{grid-template-columns:repeat(2,1fr);}}
+  @media(max-width:560px){.services-grid{grid-template-columns:1fr;}}
+
+  .service-card{
+    background:#fff;border:1px solid var(--line);border-radius:14px;padding:26px 22px;
+    transition:border-color .15s ease, transform .15s ease;
+  }
+  .service-card:hover{border-color:var(--blue);transform:translateY(-4px);}
+  .service-icon{
+    width:44px;height:44px;border-radius:10px;background:var(--blue-light);
+    display:flex;align-items:center;justify-content:center;margin-bottom:18px;color:var(--blue);
+  }
+  .service-card h3{font-size:1.05rem;margin-bottom:8px;color:var(--navy);}
+  .service-card p{font-size:0.9rem;color:var(--gray);}
+
+  /* ---------- HOW IT WORKS ---------- */
+  .process{background:var(--navy);color:#fff;}
+  .process .section-tag{color:#7FB4EC;}
+  .process .section-head h2{color:#fff;}
+  .process .section-head p{color:#B9C6D6;}
+  .process-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:0;position:relative;}
+  @media(max-width:800px){.process-grid{grid-template-columns:1fr;gap:32px;}}
+  .process-step{padding:0 28px;position:relative;}
+  .process-step:not(:last-child)::after{
+    content:'';position:absolute;top:22px;right:0;width:100%;height:1px;
+    background:linear-gradient(to right, rgba(255,255,255,0.25), transparent);
+  }
+  @media(max-width:800px){.process-step:not(:last-child)::after{display:none;}}
+  .process-num{font-family:'IBM Plex Mono',monospace;font-size:0.85rem;color:#7FB4EC;margin-bottom:14px;}
+  .process-step h3{font-size:1.1rem;margin-bottom:10px;}
+  .process-step p{font-size:0.92rem;color:#B9C6D6;max-width:280px;}
+
+  /* ---------- TRUST / ABOUT ---------- */
+  .about{display:grid;grid-template-columns:1fr 1fr;gap:56px;align-items:center;}
+  @media(max-width:860px){.about{grid-template-columns:1fr;}}
+  .about-stats{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-top:28px;}
+  .stat{padding:20px;background:var(--blue-light);border-radius:12px;}
+  .stat .num{font-family:'Space Grotesk',sans-serif;font-size:1.7rem;font-weight:700;color:var(--navy);}
+  .stat .lab{font-size:0.82rem;color:var(--gray);margin-top:4px;}
+  .about-visual{
+    background:#fff;border:1px solid var(--line);border-radius:16px;padding:32px;
+    box-shadow:0 20px 50px -24px rgba(14,42,71,0.2);
+  }
+  .about-visual h3{font-size:1rem;margin-bottom:18px;color:var(--navy);}
+  .check-list{display:flex;flex-direction:column;gap:14px;}
+  .check-item{display:flex;gap:12px;align-items:flex-start;font-size:0.92rem;color:var(--navy-2);}
+  .check-item svg{flex-shrink:0;margin-top:2px;color:var(--ok);}
+
+  /* ---------- FAQ ---------- */
+  .faq-list{max-width:760px;}
+  details{
+    border-bottom:1px solid var(--line);padding:20px 0;
+  }
+  summary{
+    cursor:pointer;list-style:none;display:flex;justify-content:space-between;align-items:center;
+    font-weight:600;color:var(--navy);font-size:1rem;
+  }
+  summary::-webkit-details-marker{display:none;}
+  summary::after{
+    content:'+';font-size:1.4rem;color:var(--blue);font-weight:400;transition:transform .2s ease;
+  }
+  details[open] summary::after{transform:rotate(45deg);}
+  details p{margin-top:12px;color:var(--gray);font-size:0.94rem;max-width:640px;}
+
+  /* ---------- CONTACT / CTA ---------- */
+  .cta-band{
+    background:linear-gradient(135deg, var(--navy), var(--navy-2));
+    color:#fff;border-radius:20px;padding:48px 40px;
+    display:flex;justify-content:space-between;align-items:center;gap:32px;flex-wrap:wrap;
+    margin:0 24px;
+  }
+  .cta-band h2{font-size:clamp(1.4rem,2.6vw,1.9rem);margin-bottom:8px;}
+  .cta-band p{color:#B9C6D6;font-size:0.98rem;}
+  .cta-band .btn-primary{white-space:nowrap;}
+
+  footer{padding:48px 24px 32px;border-top:1px solid var(--line);margin-top:40px;}
+  .foot-grid{display:flex;justify-content:space-between;flex-wrap:wrap;gap:32px;margin-bottom:32px;}
+  .foot-col h4{font-size:0.85rem;text-transform:uppercase;letter-spacing:0.05em;color:var(--gray);margin-bottom:14px;}
+  .foot-col a, .foot-col p{display:block;font-size:0.92rem;color:var(--navy-2);margin-bottom:8px;}
+  .foot-col a:hover{color:var(--blue);}
+  .foot-bottom{font-size:0.82rem;color:var(--gray);text-align:center;padding-top:24px;border-top:1px solid var(--line);}
+
+  /* whatsapp floating button */
+  .whatsapp-float{
+    position:fixed;bottom:22px;right:22px;z-index:60;
+    background:var(--ok);color:#fff;width:58px;height:58px;border-radius:50%;
+    display:flex;align-items:center;justify-content:center;
+    box-shadow:0 10px 24px -8px rgba(30,138,95,0.6);
+    transition:transform .15s ease;
+  }
+  .whatsapp-float:hover{transform:scale(1.08);}
+
+  @media (prefers-reduced-motion: reduce){
+    *{animation:none !important;transition:none !important;}
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="nav">
+    <div class="logo"><span class="dot"></span>TEKNO ELETRÔNICOS</div>
+    <nav class="navlinks">
+      <a href="#servicos">Serviços</a>
+      <a href="#como-funciona">Como funciona</a>
+      <a href="#sobre">Sobre</a>
+      <a href="#faq">Dúvidas</a>
+      <a href="#contato">Contato</a>
+    </nav>
+    <a class="nav-cta" href="https://wa.me/5591985512757" target="_blank" rel="noopener">Falar no WhatsApp</a>
+  </div>
+</header>
+
+<section class="hero">
+  <div class="hero-inner">
+    <div>
+      <div class="eyebrow"><span class="pulse"></span>ATENDEMOS HOJE · TERRA FIRME, BELÉM</div>
+      <h1>Seu celular quebrou?<br>A <span>Tekno</span> resolve.</h1>
+      <p>Troca de tela, bateria, conector de carga e outros reparos com diagnóstico transparente e orçamento sem compromisso — direto no bairro Terra Firme.</p>
+      <div class="hero-actions">
+        <a class="btn btn-primary" href="https://wa.me/5591985512757" target="_blank" rel="noopener">
+          Pedir orçamento no WhatsApp
+        </a>
+        <a class="btn btn-ghost" href="#servicos">Ver serviços</a>
+      </div>
+      <div class="hero-trust">
+        <div><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 6L9 17l-5-5"/></svg>Diagnóstico sem compromisso</div>
+        <div><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 6L9 17l-5-5"/></svg>Garantia no serviço</div>
+        <div><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 6L9 17l-5-5"/></svg>Atendimento local</div>
+      </div>
+    </div>
+
+    <div class="ticket">
+      <div class="ticket-top">
+        <span class="ticket-id">ORDEM DE SERVIÇO #0417</span>
+        <span class="ticket-status">● PRONTO</span>
+      </div>
+      <div class="ticket-row"><span class="label">Aparelho</span><span class="value">Smartphone</span></div>
+      <div class="ticket-row"><span class="label">Serviço</span><span class="value">Troca de tela</span></div>
+      <div class="ticket-row"><span class="label">Prazo</span><span class="value">Mesmo dia*</span></div>
+      <div class="ticket-row"><span class="label">Garantia</span><span class="value">Incluída</span></div>
+      <div class="ticket-foot">
+        <span class="total-label">Orçamento</span>
+        <span class="total-value">Sem compromisso</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="servicos">
+  <div class="wrap">
+    <div class="section-head">
+      <span class="section-tag">Serviços</span>
+      <h2>O que a gente conserta</h2>
+      <p>Do problema mais comum ao mais específico, você fala com quem entende do seu aparelho.</p>
+    </div>
+    <div class="services-grid">
+      <div class="service-card">
+        <div class="service-icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="5" y="2" width="14" height="20" rx="2"/><line x1="12" y1="18" x2="12.01" y2="18"/></svg></div>
+        <h3>Troca de tela</h3>
+        <p>Tela trincada, sem toque ou com manchas? Substituição com cuidado e teste completo antes da entrega.</p>
+      </div>
+      <div class="service-card">
+        <div class="service-icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="1" y="6" width="18" height="12" rx="2"/><line x1="23" y1="13" x2="23" y2="11"/></svg></div>
+        <h3>Troca de bateria</h3>
+        <p>Celular descarregando rápido ou desligando sozinho? Resolvemos com bateria testada e instalação segura.</p>
+      </div>
+      <div class="service-card">
+        <div class="service-icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 9h16M4 15h16"/><path d="M8 4v16M16 4v16"/></svg></div>
+        <h3>Conector de carga</h3>
+        <p>Não carrega, precisa forçar o cabo ou some o sinal de energia? Trocamos o conector com precisão.</p>
+      </div>
+      <div class="service-card">
+        <div class="service-icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M12 1v6M12 17v6M4.2 4.2l4.2 4.2M15.5 15.5l4.2 4.2M1 12h6M17 12h6M4.2 19.8l4.2-4.2M15.5 8.5l4.2-4.2"/></svg></div>
+        <h3>Outros reparos</h3>
+        <p>Câmera, alto-falante, microfone, botões ou aparelho que não liga — traga e a gente avalia.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="process" id="como-funciona">
+  <div class="wrap">
+    <div class="section-head">
+      <span class="section-tag">Como funciona</span>
+      <h2>Do problema à solução, em 3 passos</h2>
+      <p>Sem letra miúda: você sabe o que está pagando antes de autorizar qualquer serviço.</p>
+    </div>
+    <div class="process-grid">
+      <div class="process-step">
+        <div class="process-num">01</div>
+        <h3>Você traz ou chama no WhatsApp</h3>
+        <p>Descreve o problema e, se possível, envia foto ou vídeo para agilizar o diagnóstico.</p>
+      </div>
+      <div class="process-step">
+        <div class="process-num">02</div>
+        <h3>Diagnóstico e orçamento</h3>
+        <p>Avaliamos o aparelho e te passamos o valor. Você só autoriza se fizer sentido pra você.</p>
+      </div>
+      <div class="process-step">
+        <div class="process-num">03</div>
+        <h3>Reparo e garantia</h3>
+        <p>Executamos o serviço, testamos tudo e entregamos com garantia sobre o que foi feito.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="sobre">
+  <div class="wrap about">
+    <div>
+      <span class="section-tag">Sobre a Tekno</span>
+      <h2 style="font-size:clamp(1.6rem,3vw,2.1rem);margin-bottom:14px;">Assistência técnica de bairro, com cara de bairro</h2>
+      <p style="color:var(--gray);font-size:1rem;">A Tekno Eletrônicos atende o Terra Firme e região há tempo suficiente pra saber que confiança se constrói com transparência: você entende o problema, sabe o preço antes de autorizar e recebe o aparelho testado.</p>
+      <div class="about-stats">
+        <div class="stat"><div class="num">100%</div><div class="lab">Orçamento sem compromisso</div></div>
+        <div class="stat"><div class="num">Local</div><div class="lab">Atendimento em Terra Firme</div></div>
+      </div>
+    </div>
+    <div class="about-visual">
+      <h3>Por que escolher a Tekno</h3>
+      <div class="check-list">
+        <div class="check-item"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 6L9 17l-5-5"/></svg>Diagnóstico explicado em linguagem simples, sem termo técnico pra confundir</div>
+        <div class="check-item"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 6L9 17l-5-5"/></svg>Você aprova o valor antes de qualquer peça ser trocada</div>
+        <div class="check-item"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 6L9 17l-5-5"/></svg>Aparelho testado na sua frente antes de você ir embora</div>
+        <div class="check-item"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 6L9 17l-5-5"/></svg>Garantia sobre o serviço realizado</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="faq">
+  <div class="wrap">
+    <div class="section-head">
+      <span class="section-tag">Dúvidas frequentes</span>
+      <h2>Perguntas que a gente mais recebe</h2>
+    </div>
+    <div class="faq-list">
+      <details open>
+        <summary>Quanto tempo leva um conserto?</summary>
+        <p>Depende do serviço e da disponibilidade da peça. Trocas de tela e bateria costumam sair no mesmo dia; casos mais específicos, a gente informa o prazo já no orçamento.</p>
+      </details>
+      <details>
+        <summary>Preciso pagar para saber o problema?</summary>
+        <p>Não. O diagnóstico inicial é sem compromisso — você só decide depois de saber o que precisa ser feito e quanto custa.</p>
+      </details>
+      <details>
+        <summary>O serviço tem garantia?</summary>
+        <p>Sim, todo reparo feito na Tekno sai com garantia sobre o serviço executado. Detalhes específicos são informados no momento da entrega.</p>
+      </details>
+      <details>
+        <summary>Atendem outras marcas de celular, além de iPhone e Samsung?</summary>
+        <p>Sim, avaliamos diversas marcas e modelos. Chama no WhatsApp com o modelo do seu aparelho que a gente confirma rapidinho.</p>
+      </details>
+    </div>
+  </div>
+</section>
+
+<section id="contato" style="padding-top:0;">
+  <div class="cta-band">
+    <div>
+      <h2>Pronto para consertar seu celular?</h2>
+      <p>Chama agora no WhatsApp e receba seu orçamento sem compromisso.</p>
+    </div>
+    <a class="btn btn-primary" href="https://wa.me/5591985512757" target="_blank" rel="noopener">Chamar no WhatsApp</a>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div class="foot-grid">
+      <div class="foot-col">
+        <h4>Tekno Eletrônicos</h4>
+        <p>Assistência técnica de celular</p>
+        <p>Terra Firme, Belém — PA</p>
+      </div>
+      <div class="foot-col">
+        <h4>Contato</h4>
+        <a href="https://wa.me/5591985512757" target="_blank" rel="noopener">(91) 98551-2757</a>
+        <a href="#contato">Fale conosco</a>
+      </div>
+      <div class="foot-col">
+        <h4>Serviços</h4>
+        <a href="#servicos">Troca de tela</a>
+        <a href="#servicos">Troca de bateria</a>
+        <a href="#servicos">Conector de carga</a>
+      </div>
+      <div class="foot-col">
+        <h4>Institucional</h4>
+        <a href="privacidade.html">Política de privacidade</a>
+        <a href="termos.html">Termos de uso</a>
+      </div>
+    </div>
+    <div class="foot-bottom">© <span id="year"></span> Tekno Eletrônicos. Todos os direitos reservados.</div>
+  </div>
+</footer>
+
+<a class="whatsapp-float" href="https://wa.me/5591985512757" target="_blank" rel="noopener" aria-label="Chamar no WhatsApp">
+  <svg width="28" height="28" viewBox="0 0 24 24" fill="currentColor"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2 22l5.29-1.39c1.45.79 3.08 1.21 4.75 1.21h.01c5.46 0 9.91-4.45 9.91-9.91C21.96 6.45 17.5 2 12.04 2m0 18.15h-.01c-1.48 0-2.93-.4-4.2-1.15l-.3-.18-3.14.82.84-3.06-.2-.31a8.2 8.2 0 0 1-1.26-4.36c0-4.54 3.7-8.24 8.25-8.24 2.2 0 4.27.86 5.83 2.42a8.18 8.18 0 0 1 2.41 5.83c0 4.55-3.7 8.24-8.24 8.24m4.52-6.17c-.25-.12-1.47-.72-1.7-.81-.23-.08-.39-.12-.56.13-.17.25-.64.81-.78.97-.15.17-.29.19-.54.06-.25-.12-1.05-.39-2-1.23-.74-.66-1.24-1.48-1.39-1.73-.14-.25-.02-.38.11-.51.11-.11.25-.29.37-.43.12-.15.16-.25.25-.41.08-.17.04-.31-.02-.44-.06-.12-.56-1.36-.77-1.86-.2-.48-.41-.42-.56-.43-.14-.01-.31-.01-.48-.01a.93.93 0 0 0-.67.31c-.23.25-.87.85-.87 2.08 0 1.22.89 2.41 1.02 2.58.12.17 1.75 2.67 4.24 3.74.59.26 1.06.41 1.42.52.6.19 1.14.16 1.57.1.48-.07 1.47-.6 1.68-1.18.21-.58.21-1.07.14-1.18-.06-.11-.23-.17-.48-.29"/></svg>
+</a>
+
+<script>
+  document.getElementById('year').textContent = new Date().getFullYear();
+
+  // Garante navegação suave até a seção correta, mesmo em ambientes
+  // que não tratam bem links de âncora (#) por padrão.
+  document.querySelectorAll('a[href^="#"]').forEach(function(link){
+    link.addEventListener('click', function(e){
+      var targetId = this.getAttribute('href').slice(1);
+      var target = document.getElementById(targetId);
+      if(target){
+        e.preventDefault();
+        target.scrollIntoView({behavior:'smooth', block:'start'});
+        history.pushState(null, '', '#' + targetId);
+      }
+    });
+  });
+</script>
+</body>
+</html>
