@@ -205,6 +205,35 @@
   details p{margin-top:12px;color:var(--gray);font-size:0.94rem;max-width:640px;}
 
   /* ---------- CONTACT / CTA ---------- */
+  .quote-layout{
+    display:grid;grid-template-columns:1.1fr 0.9fr;gap:28px;align-items:stretch;
+  }
+  @media(max-width:860px){.quote-layout{grid-template-columns:1fr;}}
+  .quote-layout .cta-band{
+    display:flex;flex-direction:column;justify-content:center;align-items:flex-start;gap:18px;
+  }
+  .quote-layout .cta-band .btn{align-self:flex-start;}
+
+  .quote-form{
+    background:#fff;border:1px solid var(--line);border-radius:16px;padding:32px;
+    box-shadow:0 20px 50px -28px rgba(14,42,71,0.2);
+    display:flex;flex-direction:column;gap:18px;
+  }
+  .quote-form .field{display:flex;flex-direction:column;gap:6px;}
+  .quote-form label{
+    font-family:'IBM Plex Mono',monospace;font-size:0.76rem;font-weight:600;
+    color:var(--navy-2);text-transform:uppercase;letter-spacing:0.03em;
+  }
+  .quote-form input, .quote-form textarea{
+    font-family:'Inter',sans-serif;font-size:0.95rem;color:var(--navy);
+    border:1.5px solid var(--line);border-radius:9px;padding:12px 14px;
+    background:var(--paper);resize:vertical;transition:border-color .15s ease;
+  }
+  .quote-form input:focus, .quote-form textarea:focus{
+    outline:none;border-color:var(--blue);background:#fff;
+  }
+  .form-note{font-size:0.82rem;color:var(--gray);text-align:center;margin:0;}
+
   .cta-band{
     background:linear-gradient(135deg, var(--navy), var(--navy-2));
     color:#fff;border-radius:20px;padding:48px 40px;
@@ -398,13 +427,46 @@
   </div>
 </section>
 
-<section id="contato" style="padding-top:0;">
-  <div class="cta-band">
-    <div>
-      <h2>Pronto para consertar seu celular?</h2>
-      <p>Chama agora no WhatsApp e receba seu orçamento sem compromisso.</p>
+<section id="contato">
+  <div class="wrap">
+    <div class="section-head">
+      <span class="section-tag">Orçamento</span>
+      <h2>Peça seu orçamento agora</h2>
+      <p>Preencha os dados abaixo — ao enviar, o WhatsApp abre automaticamente com sua mensagem pronta para nós.</p>
     </div>
-    <a class="btn btn-primary" href="https://wa.me/5591985512757" target="_blank" rel="noopener">Chamar no WhatsApp</a>
+
+    <div class="quote-layout">
+      <form class="quote-form" id="quoteForm" novalidate>
+        <div class="field">
+          <label for="q-nome">Nome</label>
+          <input type="text" id="q-nome" name="nome" placeholder="Seu nome" required>
+        </div>
+        <div class="field">
+          <label for="q-celular">Celular / WhatsApp para contato</label>
+          <input type="tel" id="q-celular" name="celular" placeholder="(91) 9XXXX-XXXX" required>
+        </div>
+        <div class="field">
+          <label for="q-aparelho">Modelo do aparelho</label>
+          <input type="text" id="q-aparelho" name="aparelho" placeholder="Ex: iPhone 12, Galaxy A54..." required>
+        </div>
+        <div class="field">
+          <label for="q-problema">Qual é o problema?</label>
+          <textarea id="q-problema" name="problema" rows="4" placeholder="Descreva o que está acontecendo com o aparelho" required></textarea>
+        </div>
+        <button type="submit" class="btn btn-primary" style="width:100%;justify-content:center;">
+          Enviar e continuar no WhatsApp
+        </button>
+        <p class="form-note">Ao enviar, o WhatsApp abre em uma nova aba com sua mensagem já preenchida — você só confirma o envio por lá.</p>
+      </form>
+
+      <div class="cta-band" style="margin:0;">
+        <div>
+          <h2>Prefere chamar direto?</h2>
+          <p>Sem formulário: fale agora mesmo com a gente no WhatsApp.</p>
+        </div>
+        <a class="btn btn-primary" href="https://wa.me/5591985512757" target="_blank" rel="noopener">Chamar no WhatsApp</a>
+      </div>
+    </div>
   </div>
 </section>
 
@@ -443,6 +505,37 @@
 
 <script>
   document.getElementById('year').textContent = new Date().getFullYear();
+
+  // Formulário de orçamento: monta a mensagem e abre o WhatsApp com os dados preenchidos.
+  var quoteForm = document.getElementById('quoteForm');
+  if (quoteForm) {
+    quoteForm.addEventListener('submit', function (e) {
+      e.preventDefault();
+
+      var nome = document.getElementById('q-nome').value.trim();
+      var celular = document.getElementById('q-celular').value.trim();
+      var aparelho = document.getElementById('q-aparelho').value.trim();
+      var problema = document.getElementById('q-problema').value.trim();
+
+      if (!nome || !celular || !aparelho || !problema) {
+        alert('Por favor, preencha todos os campos antes de enviar.');
+        return;
+      }
+
+      var mensagem =
+        'Olá! Gostaria de um orçamento.\n\n' +
+        '*Nome:* ' + nome + '\n' +
+        '*Celular para contato:* ' + celular + '\n' +
+        '*Aparelho:* ' + aparelho + '\n' +
+        '*Problema:* ' + problema;
+
+      var numeroLoja = '5591985512757';
+      var url = 'https://wa.me/' + numeroLoja + '?text=' + encodeURIComponent(mensagem);
+
+      window.open(url, '_blank', 'noopener');
+      quoteForm.reset();
+    });
+  }
 
   // Garante navegação suave até a seção correta, mesmo em ambientes
   // que não tratam bem links de âncora (#) por padrão.
