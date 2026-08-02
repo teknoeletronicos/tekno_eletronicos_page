@@ -5,6 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Tekno Eletrônicos — Assistência Técnica de Celular | Terra Firme, Belém</title>
 <meta name="description" content="Tekno Eletrônicos: troca de tela, bateria, conector de carga e outros serviços de reparo de celular em Terra Firme, Belém-PA. Orçamento sem compromisso.">
+<link rel="icon" type="image/svg+xml" href="favicon.svg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=IBM+Plex+Mono:wght@500;600&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -234,6 +235,50 @@
   }
   .form-note{font-size:0.82rem;color:var(--gray);text-align:center;margin:0;}
 
+  .reviews-summary{
+    display:flex;align-items:center;gap:20px;flex-wrap:wrap;
+    background:var(--blue-light);border:1px solid #cfe2f7;border-radius:14px;
+    padding:22px 26px;margin-bottom:32px;
+  }
+  .reviews-score{font-family:'Space Grotesk',sans-serif;font-size:2.2rem;font-weight:700;color:var(--navy);}
+  .reviews-stars{color:#F5A623;font-size:1.2rem;letter-spacing:2px;}
+  .reviews-count{font-size:0.85rem;color:var(--gray);margin-top:2px;}
+  .reviews-google-badge{
+    margin-left:auto;background:#fff;border:1px solid var(--line);color:var(--navy);
+    padding:10px 18px;border-radius:8px;font-size:0.88rem;font-weight:600;
+  }
+  .reviews-google-badge:hover{border-color:var(--blue);color:var(--blue);}
+
+  .reviews-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;}
+  @media(max-width:820px){.reviews-grid{grid-template-columns:1fr;}}
+  .review-card{
+    background:#fff;border:1px solid var(--line);border-radius:14px;padding:24px 22px;
+  }
+  .review-stars{color:#F5A623;font-size:1rem;letter-spacing:2px;margin-bottom:12px;}
+  .review-text{font-size:0.94rem;color:var(--navy-2);margin-bottom:14px;font-style:italic;}
+  .review-author{font-size:0.86rem;font-weight:600;color:var(--navy);}
+
+  .location-layout{
+    display:grid;grid-template-columns:0.85fr 1.15fr;gap:28px;align-items:stretch;
+  }
+  @media(max-width:860px){.location-layout{grid-template-columns:1fr;}}
+  .location-card{
+    background:#fff;border:1px solid var(--line);border-radius:16px;padding:32px;
+    box-shadow:0 20px 50px -28px rgba(14,42,71,0.2);
+    display:flex;flex-direction:column;gap:22px;
+  }
+  .location-item{display:flex;gap:14px;align-items:flex-start;}
+  .location-icon{
+    width:40px;height:40px;flex-shrink:0;border-radius:10px;background:var(--blue-light);
+    display:flex;align-items:center;justify-content:center;color:var(--blue);
+  }
+  .location-item h3{font-size:0.95rem;color:var(--navy);margin-bottom:4px;}
+  .location-item p{font-size:0.92rem;color:var(--gray);}
+  .location-map{
+    min-height:320px;border-radius:16px;overflow:hidden;border:1px solid var(--line);
+    box-shadow:0 20px 50px -28px rgba(14,42,71,0.2);
+  }
+
   .cta-band{
     background:linear-gradient(135deg, var(--navy), var(--navy-2));
     color:#fff;border-radius:20px;padding:48px 40px;
@@ -275,6 +320,7 @@
       <a href="#servicos">Serviços</a>
       <a href="#como-funciona">Como funciona</a>
       <a href="#sobre">Sobre</a>
+      <a href="#avaliacoes">Avaliações</a>
       <a href="#faq">Dúvidas</a>
       <a href="#contato">Contato</a>
     </nav>
@@ -400,6 +446,45 @@
   </div>
 </section>
 
+<section id="avaliacoes">
+  <div class="wrap">
+    <div class="section-head">
+      <span class="section-tag">Avaliações</span>
+      <h2>O que dizem sobre a Tekno</h2>
+      <p>Avaliações reais de clientes no nosso perfil do Google.</p>
+    </div>
+
+    <div class="reviews-summary">
+      <div class="reviews-score">5,0</div>
+      <div>
+        <div class="reviews-stars">★★★★★</div>
+        <div class="reviews-count">Baseado em avaliações no Google</div>
+      </div>
+      <a class="reviews-google-badge" href="https://www.google.com/search?q=Tekno+Eletrônicos" target="_blank" rel="noopener">
+        Ver no Google
+      </a>
+    </div>
+
+    <div class="reviews-grid">
+      <div class="review-card">
+        <div class="review-stars">★★★★★</div>
+        <p class="review-text">"Serviço bom, levei meu iPhone pra trocar a tela e ficou novinho em folha."</p>
+        <div class="review-author">Kauã Moraes</div>
+      </div>
+      <div class="review-card">
+        <div class="review-stars">★★★★★</div>
+        <p class="review-text">"Muito bom, serviços e produtos de qualidade."</p>
+        <div class="review-author">Paola Eduarda</div>
+      </div>
+      <div class="review-card">
+        <div class="review-stars">★★★★★</div>
+        <p class="review-text">"Valeu pessoal!"</p>
+        <div class="review-author">Olympio</div>
+      </div>
+    </div>
+  </div>
+</section>
+
 <section id="faq">
   <div class="wrap">
     <div class="section-head">
@@ -465,6 +550,53 @@
           <p>Sem formulário: fale agora mesmo com a gente no WhatsApp.</p>
         </div>
         <a class="btn btn-primary" href="https://wa.me/5591985512757" target="_blank" rel="noopener">Chamar no WhatsApp</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="localizacao">
+  <div class="wrap">
+    <div class="section-head">
+      <span class="section-tag">Como chegar</span>
+      <h2>Nossa localização</h2>
+      <p>Estamos na Passagem Universal, 39 — Terra Firme, Belém - PA.</p>
+    </div>
+
+    <div class="location-layout">
+      <div class="location-card">
+        <div class="location-item">
+          <div class="location-icon">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+          </div>
+          <div>
+            <h3>Endereço</h3>
+            <p>Passagem Universal, 39<br>Terra Firme, Belém - PA</p>
+          </div>
+        </div>
+        <div class="location-item">
+          <div class="location-icon">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.362 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.338 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+          </div>
+          <div>
+            <h3>Telefone / WhatsApp</h3>
+            <p>(91) 98551-2757</p>
+          </div>
+        </div>
+        <a class="btn btn-primary" style="width:100%;justify-content:center;margin-top:8px;"
+           href="https://www.google.com/maps/dir/?api=1&destination=Passagem+Universal,+39+-+Terra+Firme,+Bel%C3%A9m+-+PA"
+           target="_blank" rel="noopener">
+          Traçar rota até a loja
+        </a>
+      </div>
+
+      <div class="location-map">
+        <iframe
+          src="https://www.google.com/maps?q=Passagem+Universal%2C+39+-+Terra+Firme%2C+Bel%C3%A9m+-+PA&output=embed"
+          width="100%" height="100%" style="border:0;" allowfullscreen="" loading="lazy"
+          referrerpolicy="no-referrer-when-downgrade"
+          title="Localização da Tekno Eletrônicos no Google Maps">
+        </iframe>
       </div>
     </div>
   </div>
