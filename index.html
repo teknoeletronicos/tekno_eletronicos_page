@@ -3,8 +3,8 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Tekno Eletrônicos — Assistência Técnica de Celular | Terra Firme, Belém</title>
-<meta name="description" content="Tekno Eletrônicos: troca de tela, bateria, conector de carga e outros serviços de reparo de celular em Terra Firme, Belém-PA. Orçamento sem compromisso.">
+<title>Tekno Eletrônicos — Assistência Técnica de iPhone e Celular | Terra Firme, Belém</title>
+<meta name="description" content="Tekno Eletrônicos: especialista em iPhone em Terra Firme, Belém-PA. Troca de tela, bateria, conector de carga, câmera e Face ID, com garantia. Seminovos e acessórios. Orçamento sem compromisso.">
 <link rel="icon" type="image/svg+xml" href="favicon.svg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -155,6 +155,22 @@
   }
   .service-card h3{font-size:1.05rem;margin-bottom:8px;color:var(--navy);}
   .service-card p{font-size:0.9rem;color:var(--gray);}
+
+  .services-grid.six{grid-template-columns:repeat(3,1fr);}
+  @media(max-width:920px){.services-grid.six{grid-template-columns:repeat(2,1fr);}}
+  @media(max-width:560px){.services-grid.six{grid-template-columns:1fr;}}
+  .service-card{display:flex;flex-direction:column;}
+  .service-price{margin-top:auto;padding-top:16px;font-size:0.88rem;color:var(--gray);}
+  .service-price strong{font-family:'Space Grotesk',sans-serif;font-size:1.15rem;color:var(--navy);}
+  .services-note{margin-top:24px;font-size:0.88rem;color:var(--gray);}
+
+  /* ---------- LOJA ---------- */
+  .shop{background:var(--blue-light);}
+  .shop-layout{display:grid;grid-template-columns:1fr 1fr;gap:48px;align-items:center;}
+  @media(max-width:860px){.shop-layout{grid-template-columns:1fr;}}
+  .shop-items{display:grid;grid-template-columns:1fr 1fr;gap:14px;}
+  .shop-item{background:#fff;border:1px solid var(--line);border-radius:12px;padding:20px;font-weight:600;font-size:0.95rem;}
+  .shop-item span{display:block;font-weight:400;font-size:0.84rem;color:var(--gray);margin-top:4px;}
 
   /* ---------- HOW IT WORKS ---------- */
   .process{background:var(--navy);color:#fff;}
@@ -319,6 +335,7 @@
     <nav class="navlinks">
       <a href="#servicos">Serviços</a>
       <a href="#como-funciona">Como funciona</a>
+      <a href="#loja">Loja</a>
       <a href="#sobre">Sobre</a>
       <a href="#avaliacoes">Avaliações</a>
       <a href="#faq">Dúvidas</a>
@@ -331,9 +348,9 @@
 <section class="hero">
   <div class="hero-inner">
     <div>
-      <div class="eyebrow"><span class="pulse"></span>ATENDEMOS HOJE · TERRA FIRME, BELÉM</div>
-      <h1>Seu celular quebrou?<br>A <span>Tekno</span> resolve.</h1>
-      <p>Troca de tela, bateria, conector de carga e outros reparos com diagnóstico transparente e orçamento sem compromisso — direto no bairro Terra Firme.</p>
+      <div class="eyebrow"><span class="pulse"></span>ESPECIALISTA EM IPHONE · TERRA FIRME, BELÉM</div>
+      <h1>Seu iPhone quebrou?<br>A <span>Tekno</span> resolve.</h1>
+      <p>Troca de tela, bateria, conector de carga, câmera e Face ID, com diagnóstico transparente e orçamento sem compromisso — direto no bairro Terra Firme. Também atendemos outras marcas.</p>
       <div class="hero-actions">
         <a class="btn btn-primary" href="https://wa.me/5591985512757" target="_blank" rel="noopener">
           Pedir orçamento no WhatsApp
@@ -352,10 +369,11 @@
         <span class="ticket-id">ORDEM DE SERVIÇO #0417</span>
         <span class="ticket-status">● PRONTO</span>
       </div>
-      <div class="ticket-row"><span class="label">Aparelho</span><span class="value">Smartphone</span></div>
+      <div class="ticket-row"><span class="label">Aparelho</span><span class="value">iPhone</span></div>
       <div class="ticket-row"><span class="label">Serviço</span><span class="value">Troca de tela</span></div>
       <div class="ticket-row"><span class="label">Prazo</span><span class="value">Mesmo dia*</span></div>
       <div class="ticket-row"><span class="label">Garantia</span><span class="value">Incluída</span></div>
+      <div class="ticket-row"><span class="label">A partir de</span><span class="value">R$ 249</span></div>
       <div class="ticket-foot">
         <span class="total-label">Orçamento</span>
         <span class="total-value">Sem compromisso</span>
@@ -368,31 +386,48 @@
   <div class="wrap">
     <div class="section-head">
       <span class="section-tag">Serviços</span>
-      <h2>O que a gente conserta</h2>
+      <h2>Serviços para iPhone</h2>
       <p>Do problema mais comum ao mais específico, você fala com quem entende do seu aparelho.</p>
     </div>
-    <div class="services-grid">
+    <div class="services-grid six">
       <div class="service-card">
         <div class="service-icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="5" y="2" width="14" height="20" rx="2"/><line x1="12" y1="18" x2="12.01" y2="18"/></svg></div>
         <h3>Troca de tela</h3>
         <p>Tela trincada, sem toque ou com manchas? Substituição com cuidado e teste completo antes da entrega.</p>
+        <div class="service-price">A partir de <strong>R$ 249</strong></div>
       </div>
       <div class="service-card">
         <div class="service-icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="1" y="6" width="18" height="12" rx="2"/><line x1="23" y1="13" x2="23" y2="11"/></svg></div>
         <h3>Troca de bateria</h3>
-        <p>Celular descarregando rápido ou desligando sozinho? Resolvemos com bateria testada e instalação segura.</p>
+        <p>iPhone descarregando rápido, desligando sozinho ou com bateria estufada? Resolvemos com bateria testada e instalação segura.</p>
+        <div class="service-price">A partir de <strong>R$ 179</strong></div>
       </div>
       <div class="service-card">
-        <div class="service-icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 9h16M4 15h16"/><path d="M8 4v16M16 4v16"/></svg></div>
+        <div class="service-icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 2v6M15 2v6M6 8h12v4a6 6 0 0 1-12 0z"/><path d="M12 18v4"/></svg></div>
         <h3>Conector de carga</h3>
-        <p>Não carrega, precisa forçar o cabo ou some o sinal de energia? Trocamos o conector com precisão.</p>
+        <p>Não carrega, precisa forçar o cabo ou só carrega em uma posição? Trocamos o conector com precisão.</p>
+        <div class="service-price">A partir de <strong>R$ 149</strong></div>
       </div>
       <div class="service-card">
-        <div class="service-icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M12 1v6M12 17v6M4.2 4.2l4.2 4.2M15.5 15.5l4.2 4.2M1 12h6M17 12h6M4.2 19.8l4.2-4.2M15.5 8.5l4.2-4.2"/></svg></div>
+        <div class="service-icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/><circle cx="12" cy="13" r="4"/></svg></div>
+        <h3>Câmera</h3>
+        <p>Câmera tremendo, sem foco ou com mancha na foto? Avaliamos e trocamos o módulo.</p>
+        <div class="service-price">A partir de <strong>R$ 199</strong></div>
+      </div>
+      <div class="service-card">
+        <div class="service-icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 8V5a2 2 0 0 1 2-2h3M16 3h3a2 2 0 0 1 2 2v3M21 16v3a2 2 0 0 1-2 2h-3M8 21H5a2 2 0 0 1-2-2v-3"/><path d="M9 9v1M15 9v1M12 9v4h-1M9 16c1.5 1 4.5 1 6 0"/></svg></div>
+        <h3>Face ID</h3>
+        <p>Diagnóstico e reparo quando o Face ID para de funcionar.</p>
+        <div class="service-price">A partir de <strong>R$ 299</strong></div>
+      </div>
+      <div class="service-card">
+        <div class="service-icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14.7 6.3a4 4 0 0 0-5.4 5.4L3 18l3 3 6.3-6.3a4 4 0 0 0 5.4-5.4l-2.5 2.5-2.4-.6-.6-2.4z"/></svg></div>
         <h3>Outros reparos</h3>
-        <p>Câmera, alto-falante, microfone, botões ou aparelho que não liga — traga e a gente avalia.</p>
+        <p>Alto-falante, microfone, botões, tampa traseira ou aparelho que não liga — traga e a gente avalia.</p>
+        <div class="service-price">A partir de <strong>R$ 89</strong></div>
       </div>
     </div>
+    <p class="services-note">Valores de referência para iPhone; o preço final depende do modelo. Chame no WhatsApp com o modelo do seu aparelho para o valor exato. Atendemos também Samsung e outras marcas.</p>
   </div>
 </section>
 
@@ -419,6 +454,23 @@
         <h3>Reparo e garantia</h3>
         <p>Executamos o serviço, testamos tudo e entregamos com garantia sobre o que foi feito.</p>
       </div>
+    </div>
+  </div>
+</section>
+
+<section class="shop" id="loja">
+  <div class="wrap shop-layout">
+    <div>
+      <span class="section-tag">Loja</span>
+      <h2 style="font-size:clamp(1.6rem,3vw,2.3rem);margin-bottom:14px;">iPhones seminovos e acessórios</h2>
+      <p style="color:var(--gray);font-size:1rem;margin-bottom:28px;">Seminovos revisados na nossa bancada, com garantia. E tudo para proteger o seu: capinhas, películas, carregadores e fones.</p>
+      <a class="btn btn-primary" href="https://wa.me/5591985512757?text=Ol%C3%A1!%20Quero%20ver%20os%20iPhones%20dispon%C3%ADveis." target="_blank" rel="noopener">Ver aparelhos disponíveis</a>
+    </div>
+    <div class="shop-items">
+      <div class="shop-item">Seminovos revisados<span>Testados e com garantia</span></div>
+      <div class="shop-item">Capinhas<span>Vários modelos de iPhone</span></div>
+      <div class="shop-item">Películas<span>Aplicação na hora</span></div>
+      <div class="shop-item">Carregadores e cabos<span>Fontes, cabos e fones</span></div>
     </div>
   </div>
 </section>
@@ -583,6 +635,15 @@
             <p>(91) 98551-2757</p>
           </div>
         </div>
+        <div class="location-item">
+          <div class="location-icon">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg>
+          </div>
+          <div>
+            <h3>Horário de atendimento</h3>
+            <p>9h às 12h e 16h às 19h</p>
+          </div>
+        </div>
         <a class="btn btn-primary" style="width:100%;justify-content:center;margin-top:8px;"
            href="https://www.google.com/maps/dir/?api=1&destination=Passagem+Universal,+39+-+Terra+Firme,+Bel%C3%A9m+-+PA"
            target="_blank" rel="noopener">
@@ -607,8 +668,9 @@
     <div class="foot-grid">
       <div class="foot-col">
         <h4>Tekno Eletrônicos</h4>
-        <p>Assistência técnica de celular</p>
+        <p>Assistência técnica de iPhone e celular</p>
         <p>Terra Firme, Belém — PA</p>
+        <p>9h às 12h e 16h às 19h</p>
       </div>
       <div class="foot-col">
         <h4>Contato</h4>
@@ -627,7 +689,7 @@
         <a href="termos.html">Termos de uso</a>
       </div>
     </div>
-    <div class="foot-bottom">© <span id="year"></span> Tekno Eletrônicos. Todos os direitos reservados.</div>
+    <div class="foot-bottom">© <span id="year"></span> Tekno Eletrônicos. Todos os direitos reservados.<br>Assistência técnica independente. iPhone é marca registrada da Apple Inc.</div>
   </div>
 </footer>
 
